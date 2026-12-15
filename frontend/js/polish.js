@@ -4,7 +4,7 @@ let shown;const draw=render;
 render=()=>{draw();app.classList.toggle('enter',shown!==tab);if(shown!==tab)scrollTo(0,0);shown=tab};
 const save=add;add=async(k,o)=>{await save(k,o);toast('Saved')};
 const lock=lockView;
-lockView=async()=>{await lock();if(app.querySelector('h1').textContent.startsWith('Unlock'))return;$('go').insertAdjacentHTML('beforebegin','<input id="pp2" type="password" placeholder="Repeat passphrase"> ');const go=$('go').onclick;$('go').onclick=()=>$('pp').value===$('pp2').value?go():$('msg').textContent='Passphrases do not match.'};
+lockView=async()=>{await lock();if(app.querySelector('h1').textContent.startsWith('Unlock'))return;$('go').textContent='Set passphrase';$('go').insertAdjacentHTML('beforebegin','<input id="pp2" type="password" placeholder="Repeat passphrase"> ');const go=$('go').onclick;$('go').onclick=()=>$('pp').value===$('pp2').value?go():$('msg').textContent='Passphrases do not match.'};
 let idle;for(const e of['pointerdown','keydown','scroll'])addEventListener(e,()=>{clearTimeout(idle);if(key)idle=setTimeout(()=>location.reload(),6e5)},{passive:true});
 // Resilience: no silent failures, no duplicate saves, one bad record cannot blank the app
 addEventListener('unhandledrejection',()=>toast(navigator.onLine?'Something went wrong. Please try again.':'You are offline. Reconnect and try again.'));

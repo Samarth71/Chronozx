@@ -15,3 +15,6 @@ h2 .logo{margin-right:-2px}h2 button{margin-left:auto}
 .login{max-width:420px;margin:auto}.login .card>*{display:block;width:100%;margin:8px 0}button.alt{background:#fff}
 nav button{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:12px}nav svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 .card{transition:transform .3s,border-color .3s}@media(hover:hover){.card:hover{border-color:#ffffff55}}
+html{background:#0f0f0f;min-height:100%}
+body{background:none;min-height:100vh}
+body::before{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;background:radial-gradient(700px 500px at 85% 8%,#8a8bfeaa,transparent),radial-gradient(600px 600px at 0 55%,#8a8bfe66,transparent),linear-gradient(180deg,#2b2ab0,#23226e 55%,#0f0f0f)}
