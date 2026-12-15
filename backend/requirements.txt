@@ -1,0 +1,10 @@
+fastapi
+uvicorn[standard]
+python-multipart
+pypdfium2
+pytesseract
+pillow
+pydicom
+httpx
+google-auth
+requests

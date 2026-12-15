@@ -1,0 +1,17 @@
+@font-face{font-family:Lufga;font-weight:300;src:local('Lufga Light'),url(../fonts/Lufga-Light.woff2)}@font-face{font-family:Lufga;font-weight:400;src:local('Lufga'),url(../fonts/Lufga-Regular.woff2)}@font-face{font-family:Lufga;font-weight:500;src:local('Lufga Medium'),url(../fonts/Lufga-Medium.woff2)}@font-face{font-family:Lufga;font-weight:700;src:local('Lufga Bold'),url(../fonts/Lufga-Bold.woff2)}
+:root{--dim:#d0cddb;--gold:#bef54d;--serif:Lufga,'Urbanist',sans-serif}
+body,.big,.tiles b,input,select,button{font-family:Lufga,'Urbanist',system-ui,sans-serif}
+body{font-size:16px;letter-spacing:.005em;background:radial-gradient(700px 500px at 85% 8%,#8a8bfeaa,transparent),radial-gradient(600px 600px at 0 55%,#8a8bfe66,transparent),linear-gradient(180deg,#2b2ab0,#23226e 55%,#0f0f0f) fixed}
+.rain{position:fixed;inset:0;z-index:-1;pointer-events:none}
+.logo{width:36px;height:36px;fill:none;flex:none}.logo .ring,.logo .beat{stroke:url(#lg);stroke-width:9;stroke-linecap:round;stroke-linejoin:round}.logo .beat{stroke-dasharray:100;animation:beat 4s ease-in-out infinite}
+@keyframes spin{to{transform:rotate(360deg)}}@keyframes beat{0%{stroke-dashoffset:100}55%,85%{stroke-dashoffset:0}100%{stroke-dashoffset:-100}}@keyframes float{50%{transform:translateY(-10px)}}
+h2 .logo{margin-right:-2px}h2 button{margin-left:auto}
+.brand{display:flex;gap:10px;align-items:center;font-size:19px}
+.orb{position:relative;width:min(300px,76vw);aspect-ratio:1;margin:28px auto;display:grid;place-items:center;border-radius:50%;background:radial-gradient(circle at 35% 30%,#8a8bfe,#23226e 60%,#0f0f0f);box-shadow:0 0 90px #8a8bfe80,inset 0 0 40px #ffffff30;animation:float 7s ease-in-out infinite}
+.orb>.logo{width:78%;height:78%}.orb.small{width:130px;margin:0 auto}
+.orb span{position:absolute;padding:7px 16px;border-radius:99px;background:#ffffff24;border:1px solid var(--line);backdrop-filter:blur(10px);animation:float 5s ease-in-out infinite}.orb span:nth-of-type(1){left:-6px;top:24%}.orb span:nth-of-type(2){right:-6px;top:45%;animation-delay:-1.5s}.orb span:nth-of-type(3){left:18%;bottom:2%;animation-delay:-3s}
+.land h1,.login h1{font-style:normal;font-weight:300;margin:12px 0;font-size:clamp(40px,8vw,72px)}.land h1 b,.login h1 b{display:block;font-weight:500;font-style:italic}
+.land .go{max-width:420px;margin-bottom:28px}.land .card{animation:rise .7s backwards}
+.login{max-width:420px;margin:auto}.login .card>*{display:block;width:100%;margin:8px 0}button.alt{background:#fff}
+nav button{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:12px}nav svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.card{transition:transform .3s,border-color .3s}@media(hover:hover){.card:hover{border-color:#ffffff55}}

@@ -1,18 +1,14 @@
 # ChronosZX
-Private health record. Data is encrypted in the browser before it reaches the database.
-
-- `frontend/` the whole app (static site). Reports, scans, DICOM, research and clearance run in the browser.
-- `backend/` optional Python version of the same tools (FastAPI). Not needed for the Netlify deploy.
-
-## Deploy (Netlify)
-Import this repo in Netlify. `netlify.toml` already sets the publish folder to `frontend`.
-
-## One-time setup
-1. Firebase > Authentication > Sign-in method: enable Email/Password and Google.
-2. Firebase > Authentication > Settings > Authorized domains: add your site domain.
-3. Supabase > Authentication > Third-Party Auth: add Firebase, Project ID `chronozx`.
-
+## Run locally
+    pip install -r backend/requirements.txt
+    uvicorn main:app --app-dir backend --reload
+Open http://localhost:8000
+Scan reading needs Tesseract installed locally (the Dockerfile adds it).
+## One-time setup (required)
+1. Supabase > project chronoszx > Authentication > Third-Party Auth > Add Firebase, Project ID: chronozx
+2. Firebase console > Authentication > Sign-in method: enable Email/Password and Google
+3. After deploying, add your domain in Firebase > Authentication > Settings > Authorized domains
+## Deploy
+Push this folder to GitHub and create a Docker web service (Render, Railway).
 ## Font
-If you hold a Lufga licence, put Lufga-Light/Regular/Medium/Bold.woff2 in `frontend/fonts/`.
-
-Decision support only. Not a diagnosis or a replacement for a licensed doctor.
+If you hold a Lufga licence, put Lufga-Light/Regular/Medium/Bold.woff2 in frontend/fonts/.
